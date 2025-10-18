@@ -2,6 +2,8 @@ import java.util.*;
 class tic_tac_toe{
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
+        boolean QuitTheGame=false;
+          while(!QuitTheGame){
             System.out.println("Name of The first Contestant :");
             String a=sc.nextLine();
             System.out.println("Name of The Second Contestant :");
@@ -19,6 +21,10 @@ class tic_tac_toe{
                     System.out.println("Cell already taken! Try again.");
                     continue;
                     }
+                    if(!IsValid(inp[0],inp[1])){
+                        System.out.println("Enter The Correct Co-ordinates of the Grid");
+                    continue;
+                    }
                    arr[inp[0]][inp[1]]=ch;
                    MyTurn=!MyTurn;
                    Full=isFull(arr);
@@ -28,7 +34,10 @@ class tic_tac_toe{
             }
             else
             System.out.println("Congratulations! "+(MyTurn?b:a)+" You Won");
-        
+
+            System.out.println("Do you Want to Play again (Y/N):");char cha=sc.next().charAt(0);
+            QuitTheGame=(cha!='Y');
+          }
         sc.close();
     }
     public static boolean isFull(char arr[][]){
@@ -113,6 +122,8 @@ class tic_tac_toe{
     }
     return false;
 }
-
+public static boolean IsValid(int x,int y){
+    return x>=0 && x<=2 && y>=0 && y<=2;
+}
         
 }
